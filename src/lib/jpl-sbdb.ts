@@ -493,17 +493,24 @@ async function searchWithLookupFallback(
   }
 }
 
+function buildLookupUrl(identifier: string): URL {
+  const sanitizedIdentifier = identifier.trim().substring(0, 100);
+  const url = new URL(LOOKUP_API_URL);
+  // Ancient comet designations start with a negative year, which sstr rejects.
+  // Use exact designation lookup for these while retaining name searches.
+  const parameter = /^-\d+\s+[A-Z]\d+(?:-[A-Z0-9]+)?$/i.test(sanitizedIdentifier) ? "des" : "sstr";
+  url.searchParams.set(parameter, sanitizedIdentifier);
+  url.searchParams.set("phys-par", "true");
+  url.searchParams.set("discovery", "true");
+  return url;
+}
+
 // Direct lookup without caching (used internally by fallback)
 async function fetchSmallBodyByIdentifierDirect(
   identifier: string,
   signal?: AbortSignal
 ): Promise<SmallBodyData | null> {
-  const sanitizedIdentifier = identifier.trim().substring(0, 100);
-
-  const url = new URL(LOOKUP_API_URL);
-  url.searchParams.set("sstr", sanitizedIdentifier);
-  url.searchParams.set("phys-par", "true");
-  url.searchParams.set("discovery", "true");
+  const url = buildLookupUrl(identifier);
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), LOOKUP_TIMEOUT_MS);
@@ -877,13 +884,7 @@ export async function fetchSmallBodyByIdentifier(identifier: string): Promise<Sm
   const cacheKey = `${CACHE_KEYS.SMALL_BODY_DETAIL}:${createSlug(identifier)}`;
 
   return withCache(cacheKey, CACHE_TTL.SMALL_BODIES_DETAIL, async () => {
-    // Sanitize identifier
-    const sanitizedIdentifier = identifier.trim().substring(0, 100);
-    
-    const url = new URL(LOOKUP_API_URL);
-    url.searchParams.set("sstr", sanitizedIdentifier);
-    url.searchParams.set("phys-par", "true");
-    url.searchParams.set("discovery", "true");
+    const url = buildLookupUrl(identifier);
 
     // Create AbortController for timeout (lookup is faster, use shorter timeout)
     const controller = new AbortController();
