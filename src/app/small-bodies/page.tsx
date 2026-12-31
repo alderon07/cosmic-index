@@ -92,8 +92,8 @@ export default async function SmallBodiesPage({
         hasMore: result.hasMore,
         mode: "offset",
       };
-    } catch (error) {
-      initialError = error instanceof Error ? error.message : "An error occurred";
+    } catch {
+      initialError = "We couldn’t load asteroids and comets. Please try again.";
     }
   }
 

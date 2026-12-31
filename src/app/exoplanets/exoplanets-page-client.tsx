@@ -1,5 +1,6 @@
 "use client";
 
+import { catalogState } from "@/lib/catalog-state";
 import { useState, useEffect, useCallback, useMemo, startTransition } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -157,18 +158,13 @@ export function ExoplanetsPageClient({
       apiFetchPaginated<ExoplanetData>(`/exoplanets?${currentFetchKey}`, {
         signal,
       }),
-    enabled: !shouldUseInitialError,
+    enabled: (query) => !shouldUseInitialError || query.state.data !== undefined,
     initialData: currentFetchKey === initialFetchKey ? (initialData ?? undefined) : undefined,
     staleTime: 30_000,
   });
 
   const data = queryResult.data ?? null;
-  const isLoading = queryResult.isPending;
-  const error = shouldUseInitialError
-    ? initialError
-    : queryResult.error instanceof Error
-      ? queryResult.error.message
-      : null;
+  const { isLoading, error } = catalogState(queryResult, shouldUseInitialError ? initialError : null);
 
   // Page change handler (called by Pagination component)
   const setPage = useCallback(

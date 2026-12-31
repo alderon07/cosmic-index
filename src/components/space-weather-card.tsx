@@ -1,5 +1,6 @@
 "use client";
 
+import { isCardActivation } from "@/lib/card-key";
 import { useCallback, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -372,8 +373,8 @@ export function SpaceWeatherCard({ event, variant = "default", onModalOpen }: Sp
   }, [onModalOpen, event]);
 
   // Handle keyboard interaction
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (onModalOpen && (e.key === "Enter" || e.key === " ")) {
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (onModalOpen && isCardActivation(e)) {
       e.preventDefault();
       onModalOpen(event);
     }
@@ -485,7 +486,7 @@ export function SpaceWeatherCard({ event, variant = "default", onModalOpen }: Sp
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleNavigateClick}
-                className="p-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-aurora-violet/20 hidden md:block"
+                className="p-1 rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-aurora-violet/20 hidden md:block"
                 aria-label={`Go to ${getEventTypeLabel(event.eventType)} detail page (opens in new tab)`}
               >
                 <SquareArrowOutUpRight className="w-4 h-4 text-muted-foreground hover:text-aurora-violet transition-colors" />
@@ -532,7 +533,7 @@ export function SpaceWeatherCard({ event, variant = "default", onModalOpen }: Sp
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleNavigateClick}
-          className="absolute top-3 right-3 z-10 p-1.5 rounded-md bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-aurora-violet/20"
+          className="absolute top-3 right-3 z-10 p-1.5 rounded-md bg-background/80 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-aurora-violet/20"
           aria-label={`Go to ${getEventTypeLabel(event.eventType)} detail page (opens in new tab)`}
         >
           <SquareArrowOutUpRight className="w-4 h-4 text-muted-foreground transition-colors hover:text-aurora-violet" />
@@ -642,12 +643,7 @@ export function SpaceWeatherCard({ event, variant = "default", onModalOpen }: Sp
         onClick={() => onModalOpen(event)}
         onMouseEnter={prefetchDetail}
         onFocus={prefetchDetail}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onModalOpen(event);
-          }
-        }}
+        onKeyDown={handleKeyDown}
         className="block h-full group cursor-pointer"
       >
         <Card className={`h-full ${theme.cardSurface} transition-all duration-300 hover:border-aurora-violet/50 hover:glow-violet bezel overflow-hidden relative`}>

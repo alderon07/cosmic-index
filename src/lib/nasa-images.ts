@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CACHE_TTL, CACHE_KEYS, hashParams, getCached, setCached } from "./cache";
+import { CACHE_TTL, CACHE_KEYS, hashParams, getCached, getCachedMany, setCached, setCachedMany } from "./cache";
 import type { ObjectType, SmallBodyKind } from "./types";
 import { limitConcurrencySettled } from "./concurrency";
 
@@ -255,13 +255,8 @@ async function fetchNasaImageSearch(
 /**
  * Fetch the asset manifest for a NASA image and pick the best full-res URL.
  * Preference: ~orig.jpg > ~large.jpg > ~medium.jpg
- * Results are individually cached for 24h.
  */
 async function fetchAssetManifest(nasaId: string): Promise<string | null> {
-  const cacheKey = `${CACHE_KEYS.NASA_IMAGES}:asset:v2:${nasaId}`;
-  const cached = await getCached<string>(cacheKey);
-  if (cached !== null) return cached;
-
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -296,10 +291,6 @@ async function fetchAssetManifest(nasaId: string): Promise<string | null> {
       jpgUrls[0] ??
       null;
 
-    if (pick) {
-      await setCached(cacheKey, pick, CACHE_TTL.NASA_IMAGES);
-    }
-
     return pick;
   } catch {
     return null;
@@ -312,27 +303,22 @@ async function fetchAssetManifest(nasaId: string): Promise<string | null> {
 async function resolveFullImageUrls(
   items: z.infer<typeof NasaImageItemSchema>[]
 ): Promise<NasaImage[]> {
-  // Limit to 4 concurrent asset fetches to prevent resource exhaustion
-  const tasks = items.map((item) => async (): Promise<NasaImage | null> => {
+  const images: NasaImage[] = [];
+  const seen = new Set<string>();
+  for (const item of items) {
     const data = item.data[0];
-    if (!data) return null;
-
-    // Thumbnail from search result links
+    if (!data?.nasa_id || seen.has(data.nasa_id)) continue;
     const thumbnailUrl = nasaImageUrl(
-      item.links?.find((l) => l.rel === "preview")?.href ??
-      item.links?.[0]?.href ??
-      "");
-
-    if (!thumbnailUrl) return null;
-
-    // Full-res from asset endpoint
-    const imageUrl = await fetchAssetManifest(data.nasa_id);
+      item.links?.find((link) => link.rel === "preview")?.href ?? item.links?.[0]?.href ?? ""
+    );
+    if (!thumbnailUrl) continue;
+    seen.add(data.nasa_id);
 
     // Credit from secondary_creator or photographer
     const credit = data.secondary_creator || data.photographer;
     const rightsNotice = extractThirdPartyRightsNotice(data.copyright);
 
-    return {
+    images.push({
       nasaId: data.nasa_id,
       title: data.title || "Untitled",
       description: data.description,
@@ -343,18 +329,33 @@ async function resolveFullImageUrls(
       rightsNotice,
       hasThirdPartyRights: Boolean(rightsNotice),
       thumbnailUrl,
-      imageUrl: imageUrl ?? thumbnailUrl, // Fall back to thumbnail if asset fails
-    };
+      imageUrl: thumbnailUrl,
+    });
+    if (images.length === MAX_IMAGES) break;
+  }
+
+  const keys = images.map(({ nasaId }) => `${CACHE_KEYS.NASA_IMAGES}:asset:v2:${nasaId}`);
+  const cached = await getCachedMany<string>(keys);
+  const misses = images.flatMap((image, index) => {
+    const hit = cached[index] && nasaImageUrl(cached[index]);
+    if (hit) {
+      image.imageUrl = hit;
+      return [];
+    }
+    return [async () => {
+      const url = await fetchAssetManifest(image.nasaId);
+      if (!url) return null;
+      image.imageUrl = url;
+      return { key: keys[index], data: url };
+    }];
   });
 
-  const results = await limitConcurrencySettled(tasks, 4);
-
-  return results
-    .filter(
-      (r): r is PromiseFulfilledResult<NasaImage> =>
-        r.status === "fulfilled" && r.value !== null
-    )
-    .map((r) => r.value);
+  const results = await limitConcurrencySettled(misses, 4);
+  const writes = results.flatMap(result =>
+    result.status === "fulfilled" && result.value ? [result.value] : []
+  );
+  await setCachedMany(writes, CACHE_TTL.NASA_IMAGES);
+  return images;
 }
 
 /**

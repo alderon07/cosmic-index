@@ -1,5 +1,6 @@
 "use client";
 
+import { catalogState } from "@/lib/catalog-state";
 import {
   useState,
   useEffect,
@@ -205,12 +206,13 @@ function stripMarkdownForPreview(value: string): string {
     .trim();
 }
 
-function NotificationMarkdown({ content }: { content: string }) {
+export function NotificationMarkdown({ content }: { content: string }) {
   return (
     <div className="max-w-prose font-sans text-[0.9rem] leading-[1.75] text-foreground/80 [&>*:first-child]:mt-0">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          img: ({ alt }) => alt || null,
           h1: ({ children }) => (
             <h3 className="mt-6 mb-2.5 font-sans text-base font-semibold tracking-tight text-foreground">
               {children}
@@ -467,7 +469,6 @@ export function SpaceWeatherPageClient({
   const [isTimelineRequested, setIsTimelineRequested] = useState(
     () => typeof window !== "undefined" && typeof window.IntersectionObserver === "undefined"
   );
-  const timelineEligible = !shouldUseInitialError && page === 1;
 
   const queryResult = useQuery({
     queryKey: queryKeys.spaceWeather(currentFetchKey),
@@ -475,12 +476,14 @@ export function SpaceWeatherPageClient({
       apiFetchPaginated<AnySpaceWeatherEvent>(`/space-weather?${currentFetchKey}`, {
         signal,
       }),
-    enabled: !shouldUseInitialError,
+    enabled: (query) => !shouldUseInitialError || query.state.data !== undefined,
     initialData: currentFetchKey === initialFetchKey ? (initialData ?? undefined) : undefined,
     staleTime: 30_000,
     refetchOnMount: forceBackgroundRefresh ? "always" : true,
     retry: 1,
   });
+
+  const timelineEligible = page === 1 && !!queryResult.data?.objects.length;
 
   useEffect(() => {
     if (!timelineEligible) return;
@@ -539,12 +542,7 @@ export function SpaceWeatherPageClient({
   });
 
   const data = queryResult.data ?? null;
-  const isLoading = queryResult.isPending;
-  const error = shouldUseInitialError
-    ? initialError
-    : queryResult.error instanceof Error
-      ? queryResult.error.message
-      : null;
+  const { isLoading, error } = catalogState(queryResult, shouldUseInitialError ? initialError : null);
   const events = useMemo(() => {
     const rawEvents = data?.objects ?? [];
     const dedupedEvents = dedupeEventsForRender(rawEvents);

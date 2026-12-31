@@ -1,3 +1,4 @@
+import { sanitizeAttributionUrl } from "@/lib/safe-url";
 import type { SpaceWeatherSourceMeta } from "@/lib/types";
 import { formatSpaceWeatherTimestamp } from "@/lib/space-weather/format";
 import { ExternalLink } from "lucide-react";
@@ -8,6 +9,7 @@ interface SourceAttributionProps {
 }
 
 export function SourceAttribution({ source, className }: SourceAttributionProps) {
+  const sourceUrl = sanitizeAttributionUrl(source.sourceUrl);
   return (
     <div className={`space-y-1.5 text-xs text-muted-foreground/70 ${className ?? ""}`}>
       <div className="flex items-center gap-2">
@@ -20,9 +22,9 @@ export function SourceAttribution({ source, className }: SourceAttributionProps)
         <span>Observed: {formatSpaceWeatherTimestamp(source.observedAt)}</span>
         <span>Fetched: {formatSpaceWeatherTimestamp(source.fetchedAt)}</span>
       </div>
-      {source.sourceUrl ? (
+      {sourceUrl ? (
         <a
-          href={source.sourceUrl}
+          href={sourceUrl}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 text-aurora-violet underline-offset-4 transition-colors hover:underline"

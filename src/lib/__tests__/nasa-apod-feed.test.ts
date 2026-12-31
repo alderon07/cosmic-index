@@ -49,3 +49,17 @@ describe("NASA Science APOD feed", () => {
     expect(APODQuerySchema.safeParse({ date: "2024-02-29" }).success).toBe(true);
   });
 });
+
+it("shares concurrent latest requests and clears failed work before retry", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return calls === 1 ? new Response(null, { status: 503 }) : Response.json([entry]);
+  };
+  const results = await Promise.allSettled([fetchAPOD(), fetchAPOD()]);
+  expect(results.map(result => result.status)).toEqual(["rejected", "rejected"]);
+  expect(calls).toBe(1);
+  const data = await Promise.all([fetchAPOD(), fetchAPOD()]);
+  expect(data.map(item => item.title)).toEqual([entry.title, entry.title]);
+  expect(calls).toBe(2);
+});

@@ -93,8 +93,8 @@ export default async function SpaceWeatherEventsPage({
           ...result.meta,
         },
       };
-    } catch (error) {
-      initialError = error instanceof Error ? error.message : "An error occurred";
+    } catch {
+      initialError = "We couldn’t load space weather events. Please try again.";
     }
   }
 

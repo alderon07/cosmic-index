@@ -102,8 +102,8 @@ export default async function ExoplanetsPage({ searchParams }: ExoplanetsPagePro
             hasMore: result.hasMore,
             mode: "offset",
           };
-    } catch (error) {
-      initialError = error instanceof Error ? error.message : "An error occurred";
+    } catch {
+      initialError = "We couldn’t load exoplanets. Please try again.";
     }
   }
 

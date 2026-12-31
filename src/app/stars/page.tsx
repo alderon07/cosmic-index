@@ -92,8 +92,8 @@ export default async function StarsPage({ searchParams }: StarsPageProps) {
             hasMore: result.hasMore,
             mode: "offset",
           };
-    } catch (error) {
-      initialError = error instanceof Error ? error.message : "An error occurred";
+    } catch {
+      initialError = "We couldn’t load stars. Please try again.";
     }
   }
 

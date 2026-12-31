@@ -66,10 +66,6 @@ const nextConfig: NextConfig = {
         hostname: 'images-assets.nasa.gov',
       },
       {
-        protocol: 'http',
-        hostname: 'images-assets.nasa.gov',
-      },
-      {
         protocol: 'https',
         hostname: 'assets.nasa.gov',
       },

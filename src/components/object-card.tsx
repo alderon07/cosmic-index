@@ -1,5 +1,6 @@
 "use client";
 
+import { isCardActivation } from "@/lib/card-key";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -183,6 +184,14 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
     e.preventDefault();
     e.stopPropagation();
     addObject(object, source);
+  };
+
+  // Handle keyboard interaction for modal mode
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (onModalOpen && isCardActivation(e)) {
+      e.preventDefault();
+      onModalOpen(object);
+    }
   };
 
   // Compact variant for list view - with type-specific column layouts
@@ -460,7 +469,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleNavigateClick}
-                className={`p-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity hidden md:block ${iconLinkHover}`}
+                className={`p-1 rounded-md opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hidden md:block ${iconLinkHover}`}
                 aria-label={`Go to ${object.displayName} detail page (opens in new tab)`}
               >
                 <SquareArrowOutUpRight className={`w-4 h-4 text-muted-foreground transition-colors ${iconHoverText}`} />
@@ -482,12 +491,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
           onClick={() => {
             onModalOpen(object);
           }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              onModalOpen(object);
-            }
-          }}
+          onKeyDown={handleKeyDown}
           className="block w-full group cursor-pointer"
         >
           {compactContent}
@@ -509,14 +513,6 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
     }
   };
 
-  // Handle keyboard interaction for modal mode
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (onModalOpen && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      onModalOpen(object);
-    }
-  };
-
   const cardContent = (
     <>
       {/* Navigation icon (only in modal mode) */}
@@ -526,7 +522,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleNavigateClick}
-          className={`absolute top-3 right-3 z-10 p-1.5 rounded-md bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity ${iconLinkHover}`}
+          className={`absolute top-3 right-3 z-10 p-1.5 rounded-md bg-background/80 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity ${iconLinkHover}`}
           aria-label={`Go to ${object.displayName} detail page (opens in new tab)`}
         >
           <SquareArrowOutUpRight className={`w-4 h-4 text-muted-foreground transition-colors ${iconHoverText}`} />

@@ -12,3 +12,9 @@ describe("root AdSense placement", () => {
     expect(source).not.toContain('<Link href="/privacy"');
   });
 });
+
+it("lets keyboard users skip navigation to the focusable main content", async () => {
+  const source = await Bun.file(new URL("./layout.tsx", import.meta.url)).text();
+  expect(source.split("<header")[0]).toContain('href="#main-content"');
+  expect(source).toContain('<main id="main-content" tabIndex={-1}');
+});

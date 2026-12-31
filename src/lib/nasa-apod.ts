@@ -83,11 +83,15 @@ function transformEntry(raw: z.infer<typeof EntrySchema>): APODData {
   };
 }
 
+let latestRequest: { key: string; promise: Promise<APODData> } | undefined;
+
 export async function fetchAPOD(date?: string): Promise<APODData> {
   if (date && !z.iso.date().safeParse(date).success) throw new Error("Invalid APOD date");
   // Discard legacy cached responses and roll the latest key over in NASA's time zone.
   const cacheKey = `${CACHE_KEYS.APOD}:v2:${date ?? `latest:${getTodayDateString()}`}`;
-  return withCache(cacheKey, CACHE_TTL.APOD, async () => {
+  if (!date && latestRequest?.key === cacheKey) return latestRequest.promise;
+
+  const request = withCache(cacheKey, CACHE_TTL.APOD, async () => {
     const url = date ? `${APOD_API_URL}/${date.replace(/-/g, "").slice(2)}`
       : `${APOD_API_URL}/?per_page=1`;
     const controller = new AbortController();
@@ -112,6 +116,14 @@ export async function fetchAPOD(date?: string): Promise<APODData> {
         controller.signal.aborted ? "NASA APOD feed timed out" : "NASA APOD feed could not be read");
     } finally { clearTimeout(timeout); }
   });
+
+  if (date) return request;
+  latestRequest = { key: cacheKey, promise: request };
+  try {
+    return await request;
+  } finally {
+    if (latestRequest?.promise === request) latestRequest = undefined;
+  }
 }
 
 export function getTodayDateString(now = new Date()): string {

@@ -144,6 +144,12 @@ export default function RootLayout({
       <body
         className={`${audiowide.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-background flex flex-col`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-orange-300 focus:p-3 focus:text-black"
+        >
+          Skip to main content
+        </a>
         <AppAuthProvider>
         <QueryProvider>
         <CompareProvider>
@@ -444,7 +450,7 @@ export default function RootLayout({
           </header>
 
           {/* Main Content */}
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-20">{children}</main>
           <CompareTray />
 
           <Suspense fallback={null}><AnalyticsConsentSettings /></Suspense>
