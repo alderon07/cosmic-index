@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { DetailDialogContent } from "@/components/detail-dialog-content";
 import {
   Dialog,
-  DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -32,11 +32,7 @@ export function SpaceWeatherDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="max-w-4xl md:max-w-5xl lg:max-w-6xl max-h-[90vh] overflow-y-auto overflow-x-hidden bg-background border-border"
-        showCloseButton={true}
-        onOpenAutoFocus={(event) => event.preventDefault()}
-      >
+      <DetailDialogContent>
         <DialogHeader className="flex flex-row items-center justify-between pr-8">
           <DialogTitle className="sr-only">{typeLabel}</DialogTitle>
           <Link
@@ -52,7 +48,7 @@ export function SpaceWeatherDetailModal({
         <div className="min-w-0 w-full">
           <SpaceWeatherDetail event={event} compact />
         </div>
-      </DialogContent>
+      </DetailDialogContent>
     </Dialog>
   );
 }
