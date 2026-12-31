@@ -476,7 +476,7 @@ export function CollectionsPageContent() {
         <section className="min-w-0 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="font-display text-3xl text-foreground sm:text-4xl">Collections</h1>
+              <h1 className="page-title">Collections</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 Organize your saved objects into focused sets
               </p>

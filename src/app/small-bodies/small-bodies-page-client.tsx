@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import { catalogState } from "@/lib/catalog-state";
 import { useState, useEffect, useCallback, useMemo, startTransition } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
@@ -19,7 +20,6 @@ import { CircleDot } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { SavedSearchControls } from "@/components/saved-search-controls";
 import { ExportButton } from "@/components/export-button";
-import { LearnBlock } from "@/components/space-weather/learn-block";
 import { queryKeys } from "@/lib/query-keys";
 import {
   applySearchParamUpdates,
@@ -27,7 +27,6 @@ import {
   isNoopUrlUpdate,
 } from "@/lib/url-normalize";
 import { GuideLink } from "@/components/guide-link";
-import { CATALOG_EDUCATION } from "@/lib/catalog-education";
 
 const theme = THEMES["small-bodies"];
 
@@ -269,36 +268,25 @@ export function SmallBodiesPageClient({
       {/* Page Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <CircleDot className={`w-5 h-5 ${theme.icon}`} />
           </div>
-        <h1 className="font-display text-3xl md:text-4xl text-foreground">
-          Small Bodies
-        </h1>
-      </div>
-      <p className="text-muted-foreground mb-2">
-        Discover asteroids and comets from JPL&apos;s Small-Body Database
-      </p>
-      <p className="text-sm text-muted-foreground/80">
-        Small bodies are celestial objects in our solar system that are smaller than planets or dwarf planets.
-        This category includes asteroids, rocky remnants from the early solar system, and comets, icy bodies
-        that develop tails when they approach the Sun. Some small bodies, known as Near-Earth Objects (NEOs),
-        have orbits that bring them close to Earth.
-      </p>
-      <p className="text-sm text-muted-foreground/70 mt-2">
-        Data is sourced from JPL&apos;s Small-Body Database. Orbit classifications, hazard flags, and
-        physical properties can change as additional observations refine each object&apos;s solution.
-      </p>
-      <div className="mt-4">
-        <LearnBlock
-          title={CATALOG_EDUCATION["small-bodies"].title}
-          explanation={CATALOG_EDUCATION["small-bodies"].explanation}
-          impact={CATALOG_EDUCATION["small-bodies"].impact}
-          theme="small-bodies"
-          defaultOpen
-        />
+          <h1 className="page-title">Small Bodies</h1>
+        </div>
+        <p className="text-muted-foreground">Discover asteroids and comets from JPL&apos;s Small-Body Database</p>
+        <CatalogIntro category="small-bodies">
+          <p>
+            Small bodies are celestial objects in our solar system that are smaller than planets or dwarf planets.
+            This category includes asteroids, rocky remnants from the early solar system, and comets, icy bodies
+            that develop tails when they approach the Sun. Some small bodies, known as Near-Earth Objects (NEOs),
+            have orbits that bring them close to Earth.
+          </p>
+          <p>
+            Data is sourced from JPL&apos;s Small-Body Database. Orbit classifications, hazard flags, and
+            physical properties can change as additional observations refine each object&apos;s solution.
+          </p>
+        </CatalogIntro>
         <GuideLink slug="understanding-asteroid-flybys" />
-      </div>
       </div>
 
       {/* Search and Filters */}
@@ -306,10 +294,10 @@ export function SmallBodiesPageClient({
         <SearchBar
           value={searchQuery}
           onChange={handleSearchChange}
-          placeholder="Search asteroids and comets..."
+          placeholder="Search small bodies"
           isLoading={isLoading}
         />
-        <p className="text-xs text-muted-foreground/70 italic">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Search by asteroid or comet name, designation, or number. Use filters to narrow results by type, classification, or other criteria.
         </p>
         <SavedSearchControls
@@ -457,10 +445,10 @@ export function SmallBodiesLoadingSkeleton() {
     <div className="shell-container py-8">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <CircleDot className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Small Bodies
           </h1>
         </div>

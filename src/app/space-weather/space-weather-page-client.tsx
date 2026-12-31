@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import { catalogState } from "@/lib/catalog-state";
 import {
   useState,
@@ -631,33 +632,22 @@ export function SpaceWeatherPageClient({
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div
-            className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
+            className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
           >
             <Sun className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
-            Space Weather Events
-          </h1>
+          <h1 className="page-title">Space Weather Events</h1>
         </div>
-        <p className="text-[0.94rem] leading-relaxed text-muted-foreground mb-2">
-          Space weather describes changing conditions on the Sun and in the solar wind that can
-          affect satellites, radio communication, navigation, and power systems on Earth.
-        </p>
-        <p className="text-[0.9rem] leading-relaxed text-muted-foreground/85 mb-3">
-          This route shows a 90-day slice of NASA DONKI events: solar flares (FLR), coronal mass
-          ejections (CME), geomagnetic storms (GST), interplanetary shocks (IPS), high-speed streams
-          (HSS), and solar energetic particle events (SEP). Cards surface the most useful metric per
-          event type (for example flare class, CME speed, Kp index, shock location, or observing
-          instrument).
-        </p>
-        <div className="flex items-start gap-3 p-3.5 rounded-lg bg-muted/30 border border-muted-foreground/15">
-          <AlertTriangle className="w-4 h-4 text-muted-foreground/60 mt-0.5 shrink-0" />
-          <p className="text-[0.82rem] leading-[1.65] text-muted-foreground/70 max-w-xl">
-            Data from NASA&apos;s DONKI. This is a{" "}
-            <span className="text-foreground/90 font-medium">research catalog</span>,
-            not a real-time monitoring feed. Events cover a 90-day window;
-            notifications are limited to 30 days. Events may be added or
-            updated days after occurrence.
+        <p className="text-muted-foreground">Solar activity and its effects near Earth, recorded by NASA DONKI.</p>
+        <CatalogIntro category="space-weather">
+          <p>Space weather describes changing conditions on the Sun and in the solar wind that can affect satellites, radio communication, navigation, and power systems on Earth.</p>
+          <p>Filter by solar flare (FLR), coronal mass ejection (CME), geomagnetic storm (GST), interplanetary shock (IPS), high-speed stream (HSS), or solar energetic particle event (SEP). Each card shows measurements relevant to that event type, such as flare class, CME speed, or Kp index.</p>
+        </CatalogIntro>
+        <div className="mt-3 flex max-w-3xl items-start gap-2 rounded-lg border border-border bg-muted/30 p-3">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-glow" />
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Research catalog with 90 days of events and 30 days of notifications.
+            Reports can arrive days late. Use operational alerts for current conditions.
           </p>
         </div>
       </div>
@@ -1076,11 +1066,11 @@ export function SpaceWeatherLoadingSkeleton() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div
-            className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
+            className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
           >
             <Sun className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Space Weather Events
           </h1>
         </div>

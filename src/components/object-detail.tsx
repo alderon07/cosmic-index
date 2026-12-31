@@ -165,7 +165,7 @@ export function ObjectDetail({
             </div>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-foreground mb-2 nixie break-words">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-2 nixie break-words">
             {object.displayName}
           </h1>
 
@@ -244,14 +244,14 @@ export function ObjectDetail({
                   key={`${fact.label}:${fact.value}:${fact.unit ?? ""}`}
                   className="p-3 sm:p-4 bg-muted/30 rounded-lg border border-border/30 min-w-0"
                 >
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1 truncate">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1 wrap-anywhere">
                     {fact.label}
                   </p>
-                  <p className="text-base sm:text-xl font-mono text-foreground nixie break-all">
+                  <p className="text-base sm:text-xl font-mono text-foreground nixie wrap-anywhere">
                     {fact.value}
                   </p>
                   {fact.unit && (
-                    <p className="text-xs text-muted-foreground mt-0.5 truncate">
+                    <p className="text-xs text-muted-foreground mt-0.5 wrap-anywhere">
                       {fact.unit}
                     </p>
                   )}

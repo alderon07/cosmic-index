@@ -4,8 +4,6 @@ import { Audiowide, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import {
-  Circle,
-  Star,
   CircleDot,
   Crosshair,
   Flame,
@@ -20,6 +18,7 @@ import {
 } from "lucide-react";
 import { THEMES } from "@/lib/theme";
 import { KeyboardShortcutsProvider } from "@/components/keyboard-shortcuts/keyboard-shortcuts-provider";
+import { MobileNavigation } from "@/components/mobile-navigation";
 import { UserAuthButton } from "@/components/auth/user-auth-button";
 import { CompareProvider } from "@/components/compare/compare-provider";
 import { CompareTray } from "@/components/compare/compare-tray";
@@ -158,40 +157,23 @@ export default function RootLayout({
           {/* Navigation */}
           <header className="sticky top-0 z-50 border-b border-orange-200/20 bg-[#120d0a]/90 backdrop-blur-md">
             <nav className="shell-container flex h-16 min-w-0 items-center justify-between">
-              <Link href="/" aria-label="Cosmic Index home" className="flex items-center gap-2 group">
+              <Link href="/" aria-label="Cosmic Index home" className="flex min-h-11 min-w-11 items-center gap-2 group">
                 <div className="h-8 w-8 rounded-full border border-orange-300/35 reactor-gradient pulse-glow" />
-                <span className="hidden lg:inline font-display text-xl tracking-wider text-orange-100 transition-colors group-hover:text-orange-300">
+                <span className="hidden sm:inline font-display text-xl tracking-wider text-orange-100 transition-colors group-hover:text-orange-300">
                   Cosmic Index
                 </span>
               </Link>
-              <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 lg:gap-6">
-                <Link href="/learn" aria-label="Field guides" className="inline-flex min-h-11 min-w-9 items-center justify-center gap-2 rounded-sm text-sm text-orange-300 hover:underline focus-visible:outline-2 focus-visible:outline-orange-300">
-                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 lg:gap-4 xl:gap-6">
+                <MobileNavigation />
+                <Link href="/learn" aria-label="Field guides" className="hidden min-h-11 items-center gap-2 rounded-sm font-display text-sm tracking-wide text-foreground transition-colors hover:text-primary focus-visible:outline-primary lg:inline-flex">
+                  <BookOpen className="size-5 xl:hidden" aria-hidden />
                   <span className="hidden xl:inline">Field guides</span>
                 </Link>
-                <Link
-                  href="/exoplanets"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors ${THEMES.exoplanets.hoverText}`}
-                  title="Exoplanets"
-                >
-                  <Circle className="w-5 h-5 lg:hidden" />
-                  <span className="hidden lg:inline">Exoplanets</span>
+                <Link href="/exoplanets" className={`hidden min-h-11 items-center font-display text-sm tracking-wide text-foreground transition-colors lg:flex ${THEMES.exoplanets.hoverText}`}>
+                  Exoplanets
                 </Link>
-                <Link
-                  href="/stars"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors ${THEMES.stars.hoverText}`}
-                  title="Stars"
-                >
-                  <Star className="w-5 h-5 lg:hidden" />
-                  <span className="hidden lg:inline">Stars</span>
-                </Link>
-                <Link
-                  href="/small-bodies"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors lg:hidden ${THEMES["small-bodies"].hoverText}`}
-                  title="Small Bodies"
-                >
-                  <CircleDot className="w-5 h-5" />
-                  <span className="hidden lg:inline">Small-Bodies</span>
+                <Link href="/stars" className={`hidden min-h-11 items-center font-display text-sm tracking-wide text-foreground transition-colors lg:flex ${THEMES.stars.hoverText}`}>
+                  Stars
                 </Link>
                 <NavigationMenu
                   viewport={false}
@@ -200,9 +182,9 @@ export default function RootLayout({
                   <NavigationMenuList>
                     <NavigationMenuItem className="w-max shrink-0">
                       <NavigationMenuTrigger
-                        className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors ${THEMES["small-bodies"].hoverText} bg-transparent p-0 h-auto hover:!bg-transparent hover:!text-secondary focus:!bg-transparent focus:!text-secondary focus-visible:!text-secondary data-[state=open]:!bg-transparent data-[state=open]:!text-secondary data-[state=closed]:text-orange-100/75`}
+                        className={`font-display text-sm tracking-wide text-foreground transition-colors ${THEMES["small-bodies"].hoverText} bg-transparent p-0 h-11 hover:!bg-transparent hover:!text-secondary focus:!bg-transparent focus:!text-secondary focus-visible:!text-secondary data-[state=open]:!bg-transparent data-[state=open]:!text-secondary data-[state=closed]:text-foreground`}
                       >
-                        Small-Bodies
+                        Small Bodies
                       </NavigationMenuTrigger>
                       <NavigationMenuContent className="!top-full !right-0 !left-auto !mt-2.5 !w-[min(31rem,calc(100dvw-2rem))] rounded-lg border border-border/50 bg-[#160f0b]/97 p-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md">
                         <ul className="grid grid-cols-2 gap-2">
@@ -274,37 +256,13 @@ export default function RootLayout({
                       </NavigationMenuItem>
                     </NavigationMenuList>
                   </NavigationMenu>
-                <Link
-                  href="/close-approaches"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors lg:hidden ${THEMES["close-approaches"].hoverText}`}
-                  title="Close Approaches"
-                >
-                  <Crosshair className="w-5 h-5" />
-                  <span className="hidden lg:inline">Close-Approaches</span>
-                </Link>
-                <Link
-                  href="/fireballs"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors lg:hidden ${THEMES.fireballs.hoverText}`}
-                  title="Fireballs"
-                >
-                  <Flame className="w-5 h-5 lg:hidden" />
-                  <span className="hidden lg:inline">Fireballs</span>
-                </Link>
-                <Link
-                  href="/space-weather"
-                  className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors lg:hidden ${THEMES["space-weather"].hoverText}`}
-                  title="Space Weather"
-                >
-                  <CloudLightning className="w-5 h-5" />
-                  <span className="hidden lg:inline">Weather</span>
-                </Link>
                 <NavigationMenu viewport={false} className="hidden lg:flex">
                   <NavigationMenuList>
                     <NavigationMenuItem className="w-max shrink-0">
                       <NavigationMenuTrigger
-                        className={`font-display text-sm tracking-wide text-orange-100/75 transition-colors ${THEMES["space-weather"].hoverText} bg-transparent p-0 h-auto hover:!bg-transparent hover:!text-aurora-violet focus:!bg-transparent focus:!text-aurora-violet focus-visible:!text-aurora-violet data-[state=open]:!bg-transparent data-[state=open]:!text-aurora-violet data-[state=closed]:text-orange-100/75`}
+                        className={`font-display text-sm tracking-wide text-foreground transition-colors ${THEMES["space-weather"].hoverText} bg-transparent p-0 h-11 hover:!bg-transparent hover:!text-aurora-violet focus:!bg-transparent focus:!text-aurora-violet focus-visible:!text-aurora-violet data-[state=open]:!bg-transparent data-[state=open]:!text-aurora-violet data-[state=closed]:text-foreground`}
                       >
-                        Weather
+                        Space Weather
                       </NavigationMenuTrigger>
                       {/* right-0 + w-max item: anchor to trigger; 100dvw avoids 100vw+scrollbar overflow with scrollbar-gutter: stable */}
                       <NavigationMenuContent className="!top-full !right-0 !left-auto !z-50 !mt-2.5 !w-[min(31rem,calc(100dvw-2rem))] rounded-lg border border-border/50 bg-[#160f0b]/97 p-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md">

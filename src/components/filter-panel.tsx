@@ -294,7 +294,7 @@ export function ExoplanetFilterPanel({
       )}
 
       {/* Sort Selector */}
-      <div className="flex items-center gap-3">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground uppercase tracking-wider">
           <ArrowUpDown className={`w-3.5 h-3.5 ${theme.text}`} />
           Sort
@@ -305,7 +305,7 @@ export function ExoplanetFilterPanel({
             updateFilter("sort", value as ExoplanetSort)
           }
         >
-          <SelectTrigger className={`w-46 font-mono ${theme.sortSelect}`}>
+          <SelectTrigger aria-label="Sort by" className={`w-full min-w-0 max-sm:px-2 sm:w-46 sm:font-mono ${theme.sortSelect}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -322,12 +322,12 @@ export function ExoplanetFilterPanel({
         </Select>
         {/* Sort Order Toggle */}
         <div
-          className={`flex rounded-md border ${theme.sortOrderBorder} overflow-hidden`}
+          className={`flex w-fit shrink-0 rounded-md border ${theme.sortOrderBorder} overflow-hidden`}
         >
           <button
             type="button"
             onClick={() => updateFilter("order", "asc")}
-            className={`p-1.5 transition-colors ${
+            className={`p-3 sm:p-2 transition-colors ${
               filters.order === "asc" ||
               (!filters.order &&
                 (filters.sort === "name" || filters.sort === "distance"))
@@ -341,7 +341,7 @@ export function ExoplanetFilterPanel({
           <button
             type="button"
             onClick={() => updateFilter("order", "desc")}
-            className={`p-1.5 transition-colors border-l ${
+            className={`p-3 sm:p-2 transition-colors border-l ${
               theme.sortOrderBorder
             } ${
               filters.order === "desc" ||
@@ -719,7 +719,7 @@ export function SmallBodyFilterPanel({
       )}
 
       {/* Type Toggle */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           variant={filters.kind === undefined ? "secondary" : "outline"}
           size="sm"

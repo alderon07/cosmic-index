@@ -37,7 +37,7 @@ export default async function ProRolloutStatusPage() {
   if (!db) {
     return (
       <div className="container mx-auto max-w-4xl px-4 py-8">
-        <h1 className="font-display text-2xl tracking-wide">Pro Rollout Status</h1>
+        <h1 className="page-title">Pro Rollout Status</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Status unavailable because Turso is not configured.
         </p>
@@ -54,7 +54,7 @@ export default async function ProRolloutStatusPage() {
 
   return (
     <div className="container mx-auto max-w-4xl space-y-4 px-4 py-8">
-      <h1 className="font-display text-2xl tracking-wide">Pro Rollout Status</h1>
+      <h1 className="page-title">Pro Rollout Status</h1>
 
       <Card>
         <CardHeader>

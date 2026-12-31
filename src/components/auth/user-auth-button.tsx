@@ -19,22 +19,31 @@ import { clerkAppearance } from "@/components/auth/clerk-appearance";
  */
 export function UserAuthButton({
   showCollectionsLink = true,
+  inline = false,
 }: {
   showCollectionsLink?: boolean;
+  inline?: boolean;
 }) {
   const auth = useAppAuth();
+  const style = inline
+    ? "min-h-11 gap-2 font-display"
+    : "min-h-11 min-w-11 gap-1.5 font-display text-foreground hover:text-primary";
+  const label = inline ? undefined : "sr-only lg:not-sr-only";
 
   if (auth.mode === "none") {
+    if (inline) {
+      return <p role="status" className="text-sm text-amber-glow">Sign-in is currently unavailable.</p>;
+    }
     return (
       <Button
         variant="ghost"
         size="sm"
-        className="gap-1.5 text-muted-foreground hover:text-foreground"
+        className={style}
         disabled
         title="Authentication is not configured"
       >
         <User className="w-4 h-4" />
-        <span className="hidden lg:inline">Auth Off</span>
+        <span className={label}>Auth Off</span>
       </Button>
     );
   }
@@ -42,13 +51,13 @@ export function UserAuthButton({
   if (!auth.isLoaded) {
     return (
       <Button
-        variant="ghost"
+        variant={inline ? "default" : "ghost"}
         size="sm"
-        className="gap-1.5 text-muted-foreground hover:text-foreground"
+        className={style}
         disabled
       >
         <User className="w-4 h-4" />
-        <span className="hidden lg:inline">Loading</span>
+        <span className={label}>Loading</span>
       </Button>
     );
   }
@@ -57,12 +66,12 @@ export function UserAuthButton({
     return (
       <SignInButton mode="modal">
         <Button
-          variant="ghost"
+          variant={inline ? "default" : "ghost"}
           size="sm"
-          className="gap-1.5 text-muted-foreground hover:text-foreground"
+          className={style}
         >
           <User className="w-4 h-4" />
-          <span className="hidden lg:inline">Sign In</span>
+          <span className={label}>Sign In</span>
         </Button>
       </SignInButton>
     );

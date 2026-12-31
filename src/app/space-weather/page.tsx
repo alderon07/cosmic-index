@@ -59,7 +59,7 @@ export default async function SpaceWeatherPage() {
               Live Observatory
             </Badge>
             <div className="space-y-3">
-              <h1 className="font-display text-3xl tracking-wide text-foreground md:text-5xl">
+              <h1 className="page-title">
                 Space Weather Observatory
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-muted-foreground/85">

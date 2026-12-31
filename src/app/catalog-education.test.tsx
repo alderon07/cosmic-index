@@ -90,6 +90,7 @@ describe("catalog education placement", () => {
     );
 
     expect(html).toContain("How to read exoplanet data");
+    expect(html).toMatch(/<details[^>]*>.*<summary[^>]*>.*How to read exoplanet data.*<\/summary>.*Most exoplanet entries are incomplete.*<\/details>/s);
     expect(html).toContain("Most exoplanet entries are incomplete");
     expect(html).toContain('href="/learn/comparing-exoplanets"');
   });

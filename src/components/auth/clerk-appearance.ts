@@ -40,7 +40,7 @@ export const clerkAppearance = {
     modalContent:
       "bezel panel-gradient border border-orange-200/20 bg-[#120d0a] shadow-[0_25px_80px_rgba(0,0,0,0.65)]",
     avatarBox: "h-8 w-8 border border-orange-300/35",
-    userButtonTrigger: "rounded-full focus:shadow-none focus-visible:ring-2 focus-visible:ring-primary/50",
+    userButtonTrigger: "min-h-11 min-w-11 justify-center rounded-full focus:shadow-none focus-visible:ring-2 focus-visible:ring-primary/50",
     userButtonPopoverCard:
       "border border-orange-200/20 bg-[#120d0a]/98 !text-orange-100 shadow-[0_18px_50px_rgba(0,0,0,0.6)]",
     userButtonPopoverMain: "!text-orange-100",

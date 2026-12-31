@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
 import { PAGE_SIZE_OPTIONS } from "@/lib/constants";
 import { ObjectTheme, THEMES } from "@/lib/theme";
 
@@ -77,18 +77,28 @@ export function Pagination({
 
   return (
     <div className="max-w-full overflow-x-auto">
-      <div className="flex justify-center">
+      <div className="flex w-max min-w-full justify-center">
         <nav
-          className="inline-flex min-w-max items-center gap-1 rounded-xl border border-border/60 bg-card/72 p-1.5 shadow-[inset_0_1px_0_rgba(255,210,160,0.04)] backdrop-blur-sm"
+          className="inline-flex min-w-max items-center gap-0 sm:gap-1 rounded-xl border border-border/60 bg-card/72 p-1 sm:p-1.5 shadow-[inset_0_1px_0_rgba(255,210,160,0.04)] backdrop-blur-sm"
           aria-label="Pagination"
         >
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11 sm:hidden"
+            aria-label="Go to first page"
+            disabled={currentPage <= 1}
+            onClick={() => onPageChange(1)}
+          >
+            <ChevronsLeft aria-hidden />
+          </Button>
           {/* Previous Button */}
           <Button
             variant="outline"
             size="sm"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage <= 1}
-            className={`h-8 gap-1 border-border/60 bg-card/70 text-foreground/90 sm:h-9 ${navToneStyles}`}
+            className={`min-h-11 min-w-11 gap-1 border-border/60 bg-card/70 text-foreground sm:min-h-9 ${navToneStyles}`}
             aria-label="Go to previous page"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -96,7 +106,19 @@ export function Pagination({
           </Button>
 
           {/* Page Numbers */}
-          <div className="flex items-center gap-1">
+          <span
+            aria-current="page"
+            aria-label={`Page ${currentPage} of ${totalPages}`}
+            className={`px-0.5 text-center font-mono text-xs tabular-nums sm:hidden ${themeConfig.text}`}
+          >
+            {String(currentPage).length + String(totalPages).length > 5 ? (
+              <>
+                {currentPage}
+                <span className="block text-muted-foreground">{`of ${totalPages}`}</span>
+              </>
+            ) : `${currentPage} / ${totalPages}`}
+          </span>
+          <div className="hidden items-center gap-1 sm:flex">
             {pages.map((page) => {
               if (page === "ellipsis-left" || page === "ellipsis-right") {
                 return (
@@ -145,11 +167,21 @@ export function Pagination({
             size="sm"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage >= totalPages}
-            className={`h-8 gap-1 border-border/60 bg-card/70 text-foreground/90 sm:h-9 ${navToneStyles}`}
+            className={`min-h-11 min-w-11 gap-1 border-border/60 bg-card/70 text-foreground sm:min-h-9 ${navToneStyles}`}
             aria-label="Go to next page"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="w-4 h-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11 sm:hidden"
+            aria-label="Go to last page"
+            disabled={currentPage >= totalPages}
+            onClick={() => onPageChange(totalPages)}
+          >
+            <ChevronsRight aria-hidden />
           </Button>
         </nav>
       </div>

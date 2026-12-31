@@ -16,7 +16,7 @@ import {
   Telescope,
 } from "lucide-react";
 
-const STAR_POSITIONS = Array.from({ length: 60 }, (_, index) => ({
+const STAR_POSITIONS = Array.from({ length: 32 }, (_, index) => ({
   id: `star-${index}`,
   left: (index * 37 + 11) % 100,
   top: (index * 53 + 5) % 100,
@@ -39,11 +39,11 @@ export default function HomePage() {
           <div className="absolute -left-24 top-8 h-80 w-80 rounded-full bg-orange-500/20 blur-3xl" />
           <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-400/15 blur-3xl" />
           <div className="pointer-events-none absolute -left-1/2 top-0 h-full w-1/2 bg-gradient-to-r from-transparent via-orange-300/18 to-transparent animate-data-sweep motion-reduce:hidden" />
-          <div className="pointer-events-none absolute right-0 top-1/4 h-32 w-32 rounded-full border border-orange-300/25 animate-float-drift motion-reduce:animate-none" />
+          <div className="pointer-events-none absolute hidden md:block right-0 top-1/4 h-32 w-32 rounded-full border border-orange-300/25 animate-float-drift motion-reduce:animate-none" />
           {STAR_POSITIONS.map((star) => (
             <span
               key={star.id}
-              className="absolute h-1 w-1 rounded-full bg-orange-100/60 animate-pulse"
+              className="absolute h-1 w-1 rounded-full bg-orange-100/40 motion-safe:animate-pulse"
               style={{
                 left: `${star.left}%`,
                 top: `${star.top}%`,

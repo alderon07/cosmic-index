@@ -319,7 +319,7 @@ export function CollectionDetailContent() {
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to collections
           </Link>
-          <h1 className="mt-2 truncate font-display text-3xl text-foreground sm:text-4xl">
+          <h1 className="mt-2 page-title">
             {firstPage?.collection.name || "Collection"}
           </h1>
           {firstPage?.collection.description ? (

@@ -77,7 +77,7 @@ export default async function SpaceWeatherSolarWindPage() {
             <Badge variant="outline" className={theme.badge}>
               Solar Wind Stream
             </Badge>
-            <h1 className="font-display text-3xl tracking-wide text-foreground md:text-4xl">
+            <h1 className="page-title">
               Solar Wind &amp; IMF
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground/80">

@@ -159,22 +159,22 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd} />
-      <div className="shell-container py-8 md:py-10">
-        <section className="relative overflow-hidden rounded-3xl border border-border/50 bg-[#120d0f] px-6 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_20px_50px_rgba(0,0,0,0.35)] md:px-8">
+      <div className="reading-container">
+        <section className="relative overflow-hidden rounded-xl border border-border bg-card px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_20px_50px_rgba(0,0,0,0.35)] md:px-8">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,163,67,0.16),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(42,238,255,0.08),transparent_30%)]" />
           <div className="relative space-y-4">
-            <Badge variant="outline" className="border-orange-300/30 bg-orange-400/10 text-orange-100">
+            <Badge variant="outline" className="border-orange-300/30 bg-orange-400/10 text-foreground">
               Help Center
             </Badge>
-            <h1 className="font-display text-3xl tracking-wide text-foreground md:text-5xl">
+            <h1 className="page-title">
               Frequently Asked Questions
             </h1>
-            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground/85">
+            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
               Answers to the questions most people have about Cosmic Index, including data sources,
               update cadence, how to read space weather surfaces, and what catalog labels do and do
               not mean.
             </p>
-            <p className="text-sm text-muted-foreground/75">
+            <p className="text-sm text-muted-foreground">
               Looking for a specific surface? Try{" "}
               <Link href="/space-weather" className="text-aurora-violet underline-offset-4 hover:underline">
                 Space Weather
@@ -203,7 +203,7 @@ export default function FaqPage() {
                     <Icon className="h-5 w-5 text-orange-300" />
                     {section.title}
                   </CardTitle>
-                  <CardDescription className="text-sm leading-relaxed text-muted-foreground/80">
+                  <CardDescription className="text-sm leading-relaxed text-muted-foreground">
                     {section.description}
                   </CardDescription>
                 </CardHeader>
@@ -214,7 +214,7 @@ export default function FaqPage() {
                         <AccordionTrigger className="text-left font-medium hover:no-underline">
                           {entry.question}
                         </AccordionTrigger>
-                        <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground/80">
+                        <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
                           {entry.answer}
                         </AccordionContent>
                       </AccordionItem>
@@ -232,7 +232,7 @@ export default function FaqPage() {
               <CardTitle className="font-display text-xl tracking-wide">
                 Need More Help?
               </CardTitle>
-              <CardDescription className="text-sm leading-relaxed text-muted-foreground/80">
+              <CardDescription className="text-sm leading-relaxed text-muted-foreground">
                 Jump into the part of the site that best matches what you&apos;re trying to understand.
               </CardDescription>
             </CardHeader>
@@ -242,7 +242,7 @@ export default function FaqPage() {
                 className="rounded-2xl border border-aurora-violet/25 bg-aurora-violet/6 p-4 text-sm transition-colors hover:border-aurora-violet/45 hover:bg-aurora-violet/10"
               >
                 <p className="font-display tracking-wide text-foreground">Space Weather</p>
-                <p className="mt-2 leading-relaxed text-muted-foreground/80">
+                <p className="mt-2 leading-relaxed text-muted-foreground">
                   For alerts, solar wind, flares, geomagnetic monitoring, and event timelines.
                 </p>
               </Link>
@@ -251,7 +251,7 @@ export default function FaqPage() {
                 className="rounded-2xl border border-primary/25 bg-primary/6 p-4 text-sm transition-colors hover:border-primary/45 hover:bg-primary/10"
               >
                 <p className="font-display tracking-wide text-foreground">Exoplanets</p>
-                <p className="mt-2 leading-relaxed text-muted-foreground/80">
+                <p className="mt-2 leading-relaxed text-muted-foreground">
                   For discovery methods, planet properties, filters, and habitability caveats.
                 </p>
               </Link>
@@ -260,7 +260,7 @@ export default function FaqPage() {
                 className="rounded-2xl border border-secondary/25 bg-secondary/6 p-4 text-sm transition-colors hover:border-secondary/45 hover:bg-secondary/10"
               >
                 <p className="font-display tracking-wide text-foreground">Small Bodies</p>
-                <p className="mt-2 leading-relaxed text-muted-foreground/80">
+                <p className="mt-2 leading-relaxed text-muted-foreground">
                   For asteroid and comet records, close-approach context, and hazard classifications.
                 </p>
               </Link>

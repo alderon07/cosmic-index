@@ -57,8 +57,9 @@ export function SearchBar({
         type="text"
         value={localValue}
         onChange={(e) => setLocalValue(e.target.value)}
+        aria-label={placeholder}
         placeholder={placeholder}
-        className="h-11 pl-11 pr-10 font-mono text-sm"
+        className="h-11 pl-11 pr-11 text-base md:font-mono"
         data-search-input
       />
       {localValue && (
@@ -68,7 +69,7 @@ export function SearchBar({
           size="icon-sm"
           onClick={handleClear}
           aria-label="Clear search input"
-          className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+          className="absolute right-0 top-1/2 size-11 -translate-y-1/2 text-muted-foreground hover:text-foreground"
         >
           <X className="h-4 w-4" />
         </Button>

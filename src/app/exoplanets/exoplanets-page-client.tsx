@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import { catalogState } from "@/lib/catalog-state";
 import { useState, useEffect, useCallback, useMemo, startTransition } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
@@ -19,7 +20,6 @@ import { Circle } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { SavedSearchControls } from "@/components/saved-search-controls";
 import { ExportButton } from "@/components/export-button";
-import { LearnBlock } from "@/components/space-weather/learn-block";
 import { queryKeys } from "@/lib/query-keys";
 import {
   applySearchParamUpdates,
@@ -27,7 +27,6 @@ import {
   isNoopUrlUpdate,
 } from "@/lib/url-normalize";
 import { GuideLink } from "@/components/guide-link";
-import { CATALOG_EDUCATION } from "@/lib/catalog-education";
 
 const theme = THEMES.exoplanets;
 
@@ -315,35 +314,24 @@ export function ExoplanetsPageClient({
       {/* Page Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+          <div className="size-10 shrink-0 rounded-lg bg-primary/20 flex items-center justify-center">
             <Circle className="w-5 h-5 text-primary" />
           </div>
-        <h1 className="font-display text-3xl md:text-4xl text-foreground">
-          Exoplanets
-        </h1>
-      </div>
-      <p className="text-muted-foreground mb-2">
-        Explore confirmed exoplanets from NASA&apos;s Exoplanet Archive
-      </p>
-      <p className="text-sm text-muted-foreground/80">
-        An exoplanet, or extrasolar planet, is a planet that orbits a star outside our solar system.
-        These distant worlds range from rocky planets similar to Earth to gas giants larger than Jupiter,
-        and they may exist in habitable zones where conditions could potentially support life.
-      </p>
-      <p className="text-sm text-muted-foreground/70 mt-2">
-        Data is sourced from NASA&apos;s Exoplanet Archive and may be revised as catalog records improve
-        over time. Summaries and comparisons on Cosmic Index are generated from those published catalog fields.
-      </p>
-      <div className="mt-4">
-        <LearnBlock
-          title={CATALOG_EDUCATION.exoplanets.title}
-          explanation={CATALOG_EDUCATION.exoplanets.explanation}
-          impact={CATALOG_EDUCATION.exoplanets.impact}
-          theme="exoplanets"
-          defaultOpen
-        />
+          <h1 className="page-title">Exoplanets</h1>
+        </div>
+        <p className="text-muted-foreground">Explore confirmed exoplanets from NASA&apos;s Exoplanet Archive</p>
+        <CatalogIntro category="exoplanets">
+          <p>
+            An exoplanet, or extrasolar planet, is a planet that orbits a star outside our solar system.
+            These distant worlds range from rocky planets similar to Earth to gas giants larger than Jupiter,
+            and they may exist in habitable zones where conditions could potentially support life.
+          </p>
+          <p>
+            Data is sourced from NASA&apos;s Exoplanet Archive and may be revised as catalog records improve
+            over time. Summaries and comparisons on Cosmic Index are generated from those published catalog fields.
+          </p>
+        </CatalogIntro>
         <GuideLink slug="comparing-exoplanets" />
-      </div>
       </div>
 
       {/* Search and Filters */}
@@ -351,10 +339,10 @@ export function ExoplanetsPageClient({
         <SearchBar
           value={searchQuery}
           onChange={handleSearchChange}
-          placeholder="Search exoplanets by name..."
+          placeholder="Search exoplanets"
           isLoading={isLoading}
         />
-        <p className="text-xs text-muted-foreground/70 italic">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Search by exoplanet name or host star. Use filters to narrow results by discovery method, year, or other criteria.
         </p>
         <SavedSearchControls
@@ -501,10 +489,10 @@ export function ExoplanetsLoadingSkeleton() {
     <div className="shell-container py-8">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+          <div className="size-10 shrink-0 rounded-lg bg-primary/20 flex items-center justify-center">
             <Circle className="w-5 h-5 text-primary" />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Exoplanets
           </h1>
         </div>

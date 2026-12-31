@@ -131,6 +131,17 @@
     max-width: 90rem;
   }
 
+  .reading-container {
+    @apply mx-auto w-full max-w-3xl px-4 py-8 sm:py-12;
+  }
+
+  .page-title {
+    @apply min-w-0 text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl;
+    font-family: var(--font-display);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
   /* Reactor Orange Glow */
   .glow-orange {
     box-shadow: 0 0 20px rgba(var(--glow-orange), 0.4),
@@ -443,4 +454,21 @@
 ::selection {
   background: rgba(255, 107, 53, 0.3);
   color: hsl(40 35% 74%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-up,
+  .animate-reveal-up-delay,
+  .animate-reveal-up-late,
+  .animate-card-breathe,
+  .animate-float-drift,
+  .animate-data-sweep,
+  .animate-orbit-spin,
+  .animate-observatory-scan,
+  .animate-observatory-ring,
+  .pulse-glow,
+  .data-stream,
+  .animate-pulse {
+    animation: none;
+  }
 }

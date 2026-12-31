@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import { useState, useCallback, useMemo, startTransition } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -40,7 +41,6 @@ import {
 import { ViewToggle, ViewMode } from "@/components/view-toggle";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { EventTimeline } from "@/components/timeline/event-timeline";
-import { LearnBlock } from "@/components/space-weather/learn-block";
 import {
   buildTimelineBuckets,
   parseCloseApproachTimestamp,
@@ -52,7 +52,6 @@ import {
   isNoopUrlUpdate,
 } from "@/lib/url-normalize";
 import { GuideLink } from "@/components/guide-link";
-import { CATALOG_EDUCATION } from "@/lib/catalog-education";
 
 const theme = THEMES["close-approaches"];
 
@@ -278,39 +277,28 @@ export function CloseApproachesPageClient({
       {/* Page Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <Crosshair className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
-            Close Approaches
-          </h1>
+          <h1 className="page-title">Close Approaches</h1>
         </div>
-        <p className="text-muted-foreground mb-2">
-          Upcoming asteroid and comet flybys near Earth
-        </p>
-        <p className="text-sm text-muted-foreground/85 mb-2">
-          A close approach is a predicted flyby where an object passes near Earth. This view focuses
-          on objects within 0.05 AU (about 7.5 million km), sourced from NASA JPL CNEOS.
-        </p>
-        <p className="text-sm text-muted-foreground/80">
-          Distances are shown in Lunar Distances (LD), where 1 LD = 384,400 km. Relative velocity is
-          the encounter speed with respect to Earth, and the H value (absolute magnitude) is a proxy
-          for size and brightness. The PHA filter highlights “potentially hazardous asteroids” based
-          on NASA’s standard criteria; orbital solutions can improve over time, so encounter details
-          may be revised.
-        </p>
-        <div className="mt-4">
-          <LearnBlock
-            title={CATALOG_EDUCATION["close-approaches"].title}
-            explanation={CATALOG_EDUCATION["close-approaches"].explanation}
-            impact={CATALOG_EDUCATION["close-approaches"].impact}
-            theme="close-approaches"
-            defaultOpen
-          />
-          <div className="flex flex-col items-start">
-            <GuideLink slug="understanding-asteroid-flybys" />
-            <GuideLink slug="2023-bu-close-approach" />
-          </div>
+        <p className="text-muted-foreground">Upcoming asteroid and comet flybys near Earth</p>
+        <CatalogIntro category="close-approaches">
+          <p>
+            A close approach is a predicted flyby where an object passes near Earth. This view focuses
+            on objects within 0.05 AU (about 7.5 million km), sourced from NASA JPL CNEOS.
+          </p>
+          <p>
+            Distances are shown in Lunar Distances (LD), where 1 LD = 384,400 km. Relative velocity is
+            the encounter speed with respect to Earth, and the H value (absolute magnitude) is a proxy
+            for size and brightness. The PHA filter highlights “potentially hazardous asteroids” based
+            on NASA’s standard criteria; orbital solutions can improve over time, so encounter details
+            may be revised.
+          </p>
+        </CatalogIntro>
+        <div className="flex flex-col items-start">
+          <GuideLink slug="understanding-asteroid-flybys" />
+          <GuideLink slug="2023-bu-close-approach" />
         </div>
       </div>
 
@@ -614,10 +602,10 @@ export function CloseApproachesLoadingSkeleton() {
     <div className="shell-container py-8">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <Crosshair className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Close Approaches
           </h1>
         </div>

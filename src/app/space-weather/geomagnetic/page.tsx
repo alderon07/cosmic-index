@@ -78,7 +78,7 @@ export default async function SpaceWeatherGeomagneticPage() {
           <Badge variant="outline" className={theme.badge}>
             Geomagnetic Surface
           </Badge>
-          <h1 className="font-display text-3xl tracking-wide text-foreground md:text-4xl">
+          <h1 className="page-title">
             Geomagnetic Monitoring
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground/80">

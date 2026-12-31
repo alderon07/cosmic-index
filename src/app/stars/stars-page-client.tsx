@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import { catalogState } from "@/lib/catalog-state";
 import { useState, useEffect, useCallback, useMemo, startTransition } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
@@ -19,7 +20,6 @@ import { Star } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { SavedSearchControls } from "@/components/saved-search-controls";
 import { ExportButton } from "@/components/export-button";
-import { LearnBlock } from "@/components/space-weather/learn-block";
 import { queryKeys } from "@/lib/query-keys";
 import {
   applySearchParamUpdates,
@@ -27,7 +27,6 @@ import {
   isNoopUrlUpdate,
 } from "@/lib/url-normalize";
 import { GuideLink } from "@/components/guide-link";
-import { CATALOG_EDUCATION } from "@/lib/catalog-education";
 
 const theme = THEMES.stars;
 
@@ -287,35 +286,24 @@ export function StarsPageClient({
       {/* Page Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <Star className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
-            Stars
-          </h1>
+          <h1 className="page-title">Stars</h1>
         </div>
-        <p className="text-muted-foreground mb-2">
-          Explore host stars of known exoplanets from NASA&apos;s Exoplanet Archive
-        </p>
-        <p className="text-sm text-muted-foreground/85 mb-2">
-          This catalog focuses on stars confirmed to host one or more exoplanets.
-          Each entry includes key stellar properties when available, like spectral class, temperature,
-          brightness (V magnitude), and distance in parsecs.
-        </p>
-        <p className="text-sm text-muted-foreground/80">
-          Data is sourced from NASA&apos;s Exoplanet Archive and may be incomplete or updated over time.
-          Use filters to narrow results by spectral class, planet count, and distance.
-        </p>
-        <div className="mt-4">
-          <LearnBlock
-            title={CATALOG_EDUCATION.stars.title}
-            explanation={CATALOG_EDUCATION.stars.explanation}
-            impact={CATALOG_EDUCATION.stars.impact}
-            theme="stars"
-            defaultOpen
-          />
-          <GuideLink slug="comparing-exoplanets" />
-        </div>
+        <p className="text-muted-foreground">Explore host stars of known exoplanets from NASA&apos;s Exoplanet Archive</p>
+        <CatalogIntro category="stars">
+          <p>
+            This catalog focuses on stars confirmed to host one or more exoplanets.
+            Each entry includes key stellar properties when available, like spectral class, temperature,
+            brightness (V magnitude), and distance in parsecs.
+          </p>
+          <p>
+            Data is sourced from NASA&apos;s Exoplanet Archive and may be incomplete or updated over time.
+            Use filters to narrow results by spectral class, planet count, and distance.
+          </p>
+        </CatalogIntro>
+        <GuideLink slug="comparing-exoplanets" />
       </div>
 
       {/* Search and Filters */}
@@ -323,10 +311,10 @@ export function StarsPageClient({
         <SearchBar
           value={searchQuery}
           onChange={handleSearchChange}
-          placeholder="Search host stars by name..."
+          placeholder="Search host stars"
           isLoading={isLoading}
         />
-        <p className="text-xs text-muted-foreground/70 italic">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Search by star name. Use filters to narrow results by spectral class, planet count, or distance.
         </p>
         <SavedSearchControls
@@ -475,10 +463,10 @@ export function StarsLoadingSkeleton() {
     <div className="shell-container py-8">
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
+          <div className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}>
             <Star className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Stars
           </h1>
         </div>

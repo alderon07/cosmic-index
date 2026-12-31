@@ -12,11 +12,11 @@ const linkStyle = "text-primary underline underline-offset-4";
 
 export default function AboutPage() {
   return (
-    <div className="shell-container py-8 sm:py-12">
+    <div className="reading-container">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About & methods" }]} />
       <article className="mt-8 max-w-3xl space-y-10 text-base leading-8 text-muted-foreground">
         <header>
-          <h1 className="font-display text-3xl leading-tight text-foreground sm:text-4xl">About Cosmic Index</h1>
+          <h1 className="page-title">About Cosmic Index</h1>
           <p className="mt-5">Cosmic Index is an independent space-data browser and educational project. It brings public scientific records into searchable catalogs, connects planets with their host stars, and helps readers interpret the measurements through worked examples.</p>
           <p className="mt-4">The project publishes its code in the <a href="https://github.com/alderon07/cosmic-index" className={linkStyle}>Cosmic Index GitHub repository</a>. Guides published under the Cosmic Index name explain how to use the site. That byline identifies the project, not a NASA author or a claim of scientific peer review.</p>
           <p className="mt-4">Cosmic Index is not affiliated with or endorsed by NASA, JPL, NOAA, or the other data providers. Their archives supply observations and agency assessments. The site&apos;s comparisons, layouts, and explanations are separate work.</p>

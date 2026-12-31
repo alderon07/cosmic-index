@@ -394,7 +394,7 @@ export function SavedObjectsPageContent({
   const headingContent = (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-3xl text-foreground sm:text-4xl">Saved Objects</h1>
+        <h1 className="page-title">Saved Objects</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Catalog objects and events you&apos;ve bookmarked
         </p>

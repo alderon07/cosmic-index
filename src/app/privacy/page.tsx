@@ -27,30 +27,30 @@ const linkClassName =
 
 export default function PrivacyPage() {
   return (
-    <article className="shell-container max-w-4xl py-12 sm:py-16">
+    <article className="reading-container">
       <header className="mb-8 border-b border-orange-200/15 pb-8">
         <p className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-orange-300/80">
           Help &amp; trust
         </p>
-        <h1 className="font-display text-3xl text-orange-50 sm:text-4xl">
+        <h1 className="page-title">
           Privacy Policy
         </h1>
-        <p className="mt-4 text-sm text-orange-100/60">
+        <p className="mt-4 text-sm text-muted-foreground">
           Last updated: September 7, 2026
         </p>
-        <p className="mt-5 max-w-3xl leading-7 text-orange-100/75">
+        <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">
           Cosmic Index is a general-audience astronomy service. This policy
           explains the information used to operate accounts, subscriptions,
           saved features, site analytics, and advertising.
         </p>
       </header>
 
-      <div className="space-y-5 text-sm leading-7 text-orange-100/75 sm:text-base">
+      <div className="space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
         <div id="analytics-settings" className="scroll-mt-24">
           <Suspense fallback={null}><AnalyticsConsentSettings alwaysVisible /></Suspense>
         </div>
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Accounts and billing</h2>
+          <h2 className="font-display text-xl text-foreground">Accounts and billing</h2>
           <p className="mt-3">
             Clerk handles account authentication, browser sessions, and related
             account identifiers. Stripe hosts checkout and billing-management
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Application data</h2>
+          <h2 className="font-display text-xl text-foreground">Application data</h2>
           <p className="mt-3">
             Turso stores account records, subscription state, and data created by
             signed-in features such as saved objects, collections, searches, and
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Analytics</h2>
+          <h2 className="font-display text-xl text-foreground">Analytics</h2>
           <p className="mt-3">
             Vercel Analytics and Google Analytics help measure aggregate site use
             and diagnose performance. Both stay off until you accept optional
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">
+          <h2 className="font-display text-xl text-foreground">
             Error monitoring and bug reports
           </h2>
           <p className="mt-3">
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Advertising</h2>
+          <h2 className="font-display text-xl text-foreground">Advertising</h2>
           <p className="mt-3">
             Free visitors may see a Google AdSense display advertisement below
             the site footer. Google and participating vendors may use cookies or
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">
+          <h2 className="font-display text-xl text-foreground">
             Consent and US-state choices
           </h2>
           <p className="mt-3">
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Children</h2>
+          <h2 className="font-display text-xl text-foreground">Children</h2>
           <p className="mt-3">
             Cosmic Index is a general-audience service and is not directed to
             children under 13. Please do not submit a child&apos;s personal
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={sectionClassName}>
-          <h2 className="font-display text-xl text-orange-100">Contact</h2>
+          <h2 className="font-display text-xl text-foreground">Contact</h2>
           <p className="mt-3">
             For privacy questions, open an issue in the{" "}
             <a href={GITHUB_REPOSITORY} className={linkClassName}>

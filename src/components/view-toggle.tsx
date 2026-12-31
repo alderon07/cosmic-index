@@ -31,7 +31,7 @@ export function ViewToggle({ view, onChange, theme }: ViewToggleProps) {
         type="button"
         onClick={() => onChange("grid")}
         aria-label="Switch to grid view"
-        className={`p-1.5 transition-colors ${
+        className={`p-3 sm:p-2 transition-colors ${
           view === "grid"
             ? selectedClass
             : "bg-card hover:bg-card/80 text-muted-foreground hover:text-foreground"
@@ -45,7 +45,7 @@ export function ViewToggle({ view, onChange, theme }: ViewToggleProps) {
         type="button"
         onClick={() => onChange("list")}
         aria-label="Switch to list view"
-        className={`p-1.5 transition-colors border-l ${borderClass} ${
+        className={`p-3 sm:p-2 transition-colors border-l ${borderClass} ${
           view === "list"
             ? selectedClass
             : "bg-card hover:bg-card/80 text-muted-foreground hover:text-foreground"

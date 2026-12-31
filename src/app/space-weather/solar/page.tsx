@@ -69,7 +69,7 @@ export default async function SpaceWeatherSolarPage() {
           <Badge variant="outline" className={theme.badge}>
             Solar Surface
           </Badge>
-          <h1 className="font-display text-3xl tracking-wide text-foreground md:text-4xl">
+          <h1 className="page-title">
             Solar Monitoring
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground/80">

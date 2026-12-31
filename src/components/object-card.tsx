@@ -211,7 +211,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Host star</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{exo.hostStar || "—"}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{exo.hostStar || "—"}</p>
           </div>
           <div className={cellClass}>
             <Tooltip>
@@ -222,7 +222,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Radius (Earth radii)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {exo.radiusEarth ? `${exo.radiusEarth.toFixed(1)} R⊕` : "—"}
             </p>
           </div>
@@ -235,7 +235,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Orbital period</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {exo.orbitalPeriodDays ? `${exo.orbitalPeriodDays.toFixed(1)} d` : "—"}
             </p>
           </div>
@@ -248,7 +248,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Distance (pc)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {exo.distanceParsecs ? `${exo.distanceParsecs.toFixed(0)} pc` : "—"}
             </p>
           </div>
@@ -261,7 +261,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Discovery year</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{exo.discoveredYear || "—"}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{exo.discoveredYear || "—"}</p>
           </div>
         </>
       );
@@ -281,7 +281,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Spectral class</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{star.spectralClass || "—"}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{star.spectralClass || "—"}</p>
           </div>
           <div className={cellClass}>
             <Tooltip>
@@ -292,7 +292,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Temperature (K)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {star.starTempK ? `${star.starTempK.toFixed(0)} K` : "—"}
             </p>
           </div>
@@ -305,7 +305,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Mass (solar)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {star.starMassSolar ? `${star.starMassSolar.toFixed(2)} M☉` : "—"}
             </p>
           </div>
@@ -318,7 +318,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Planet count</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{star.planetCount}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{star.planetCount}</p>
           </div>
           <div className={cellClass}>
             <Tooltip>
@@ -329,7 +329,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Distance (pc)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {star.distanceParsecs ? `${star.distanceParsecs.toFixed(1)} pc` : "—"}
             </p>
           </div>
@@ -351,7 +351,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Orbit class</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{sb.orbitClass || "—"}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{sb.orbitClass || "—"}</p>
           </div>
           <div className={cellClass}>
             <Tooltip>
@@ -362,7 +362,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Diameter (km)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {sb.diameterKm ? `${sb.diameterKm.toFixed(1)} km` : "—"}
             </p>
           </div>
@@ -375,7 +375,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Absolute magnitude (H)</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">
               {sb.absoluteMagnitude ? sb.absoluteMagnitude.toFixed(1) : "—"}
             </p>
           </div>
@@ -388,7 +388,7 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
               </TooltipTrigger>
               <TooltipContent>Discovery year</TooltipContent>
             </Tooltip>
-            <p className="text-xs font-mono text-foreground truncate w-full text-center">{sb.discoveredYear || "—"}</p>
+            <p className="text-xs font-mono text-foreground wrap-anywhere w-full text-center">{sb.discoveredYear || "—"}</p>
           </div>
         </>
       );
@@ -553,23 +553,23 @@ export function ObjectCard({ object, onModalOpen, variant = "default" }: ObjectC
       <CardContent className="pt-0 flex flex-col flex-1 min-h-0">
         {/* Key Facts Grid */}
         <div className="flex-1">
-          <div className="pb-4 grid grid-cols-2 gap-x-3 gap-y-2.5">
+          <div className="pb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-x-3 gap-y-2.5">
             {displayFacts.map((fact) => (
               <div
                 key={`${fact.label}:${fact.value}:${fact.unit ?? ""}`}
                 className="min-w-0 rounded-md border border-border/40 bg-black/15 px-2.5 py-2"
               >
-                <p className="truncate text-[11px] uppercase tracking-[0.08em] text-muted-foreground/85 flex items-center gap-1.5">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground flex items-start gap-1.5">
                   {(() => {
                     const FactIcon = getFactIcon(fact.label);
                     return <FactIcon className="h-3.5 w-3.5 shrink-0" />;
                   })()}
-                  {fact.label}
+                  <span className="min-w-0 wrap-anywhere">{fact.label}</span>
                 </p>
-                <p className="text-sm font-mono text-foreground truncate">
+                <p className="mt-1 text-sm font-mono text-foreground wrap-anywhere">
                   {fact.value}
                   {fact.unit && (
-                    <span className="text-muted-foreground ml-1 text-xs">
+                    <span className="block text-muted-foreground text-xs">
                       {fact.unit}
                     </span>
                   )}

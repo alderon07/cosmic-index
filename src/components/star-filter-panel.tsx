@@ -193,7 +193,7 @@ export function StarFilterPanel({
       )}
 
       {/* Sort Selector - Always visible */}
-      <div className="flex items-center gap-3">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground uppercase tracking-wider">
           <ArrowUpDown className={`w-3.5 h-3.5 ${theme.text}`} />
           Sort
@@ -204,7 +204,7 @@ export function StarFilterPanel({
             updateFilter("sort", value as StarFilters["sort"])
           }
         >
-          <SelectTrigger className={`w-46 font-mono ${theme.sortSelect}`}>
+          <SelectTrigger aria-label="Sort by" className={`w-full min-w-0 max-sm:px-2 sm:w-46 sm:font-mono ${theme.sortSelect}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -221,12 +221,12 @@ export function StarFilterPanel({
         </Select>
         {/* Sort Order Toggle */}
         <div
-          className={`flex rounded-md border ${theme.sortOrderBorder} overflow-hidden`}
+          className={`flex w-fit shrink-0 rounded-md border ${theme.sortOrderBorder} overflow-hidden`}
         >
           <button
             type="button"
             onClick={() => updateFilter("order", "asc")}
-            className={`p-1.5 transition-colors ${
+            className={`p-3 sm:p-2 transition-colors ${
               filters.order === "asc" ||
               (!filters.order &&
                 (filters.sort === "name" ||
@@ -243,7 +243,7 @@ export function StarFilterPanel({
           <button
             type="button"
             onClick={() => updateFilter("order", "desc")}
-            className={`p-1.5 transition-colors border-l ${
+            className={`p-3 sm:p-2 transition-colors border-l ${
               theme.sortOrderBorder
             } ${
               filters.order === "desc" ||

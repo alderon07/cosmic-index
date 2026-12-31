@@ -33,7 +33,7 @@ export function ObservatorySignalBadge() {
     <Link
       href="/user/observatory/signals"
       aria-label={unreadCount > 0 ? `${unreadCount} unread Signals` : "My Observatory Signals"}
-      className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-orange-100/70 transition-colors hover:bg-orange-200/10 hover:text-orange-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/70"
+      className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-md text-orange-100/70 transition-colors hover:bg-orange-200/10 hover:text-orange-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300/70"
     >
       <Bell className="h-4 w-4" aria-hidden="true" />
       {unreadCount > 0 ? (

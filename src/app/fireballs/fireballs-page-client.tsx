@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogIntro } from "@/components/catalog-intro";
 import {
   useState,
   useCallback,
@@ -48,7 +49,6 @@ import {
 } from "lucide-react";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { EventTimeline } from "@/components/timeline/event-timeline";
-import { LearnBlock } from "@/components/space-weather/learn-block";
 import { buildTimelineBuckets } from "@/lib/timeline-buckets";
 import { queryKeys } from "@/lib/query-keys";
 import {
@@ -56,7 +56,6 @@ import {
   buildPathWithSearch,
   isNoopUrlUpdate,
 } from "@/lib/url-normalize";
-import { CATALOG_EDUCATION } from "@/lib/catalog-education";
 
 const theme = THEMES["fireballs"];
 
@@ -281,36 +280,25 @@ export function FireballsPageClient({
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div
-            className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
+            className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
           >
             <Flame className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
-            Fireballs
-          </h1>
+          <h1 className="page-title">Fireballs</h1>
         </div>
-        <p className="text-muted-foreground mb-2">
-          Reported atmospheric impact events from CNEOS
-        </p>
-        <p className="text-sm text-muted-foreground/85 mb-2">
-          Fireballs are exceptionally bright meteors produced when a meteoroid enters
-          Earth&apos;s atmosphere at high speed, rapidly heats up, and often fragments.
-        </p>
-        <p className="text-sm text-muted-foreground/80">
-          This dataset (NASA JPL CNEOS) is a catalog of reported events, not a real-time feed.
-          Each entry includes an event time and estimated energy; some also include a trajectory
-          estimate like peak altitude, velocity, and an approximate location. Missing fields are
-          common, so filters can narrow to events with specific measurements.
-        </p>
-        <div className="mt-4">
-          <LearnBlock
-            title={CATALOG_EDUCATION.fireballs.title}
-            explanation={CATALOG_EDUCATION.fireballs.explanation}
-            impact={CATALOG_EDUCATION.fireballs.impact}
-            theme="fireballs"
-            defaultOpen
-          />
-        </div>
+        <p className="text-muted-foreground">Reported atmospheric impact events from CNEOS</p>
+        <CatalogIntro category="fireballs">
+          <p>
+            Fireballs are exceptionally bright meteors produced when a meteoroid enters
+            Earth&apos;s atmosphere at high speed, rapidly heats up, and often fragments.
+          </p>
+          <p>
+            This dataset (NASA JPL CNEOS) is a catalog of reported events, not a real-time feed.
+            Each entry includes an event time and estimated energy; some also include a trajectory
+            estimate like peak altitude, velocity, and an approximate location. Missing fields are
+            common, so filters can narrow to events with specific measurements.
+          </p>
+        </CatalogIntro>
       </div>
 
       <FireballFilterContext reqLoc={reqLoc} reqAlt={reqAlt} reqVel={reqVel} />
@@ -614,11 +602,11 @@ export function FireballsLoadingSkeleton() {
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div
-            className={`w-10 h-10 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
+            className={`size-10 shrink-0 rounded-lg ${theme.iconContainer} flex items-center justify-center`}
           >
             <Flame className={`w-5 h-5 ${theme.icon}`} />
           </div>
-          <h1 className="font-display text-3xl md:text-4xl text-foreground">
+          <h1 className="page-title">
             Fireballs
           </h1>
         </div>

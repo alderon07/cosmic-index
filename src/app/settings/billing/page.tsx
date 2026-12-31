@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { getUserDb } from "@/lib/user-db";
+import { UserAuthButton } from "@/components/auth/user-auth-button";
 import { BillingContent } from "./billing-content";
 import { getAuthUser } from "@/lib/auth";
 import { resolveProAccess } from "@/lib/pro-access";
@@ -31,11 +32,12 @@ export default async function BillingPage() {
   const proAccess = resolveProAccess(user);
   if (!user) {
     return (
-      <div className="container mx-auto px-4 py-8 max-w-2xl">
-        <h1 className="font-display text-2xl tracking-wide mb-3">Billing</h1>
-        <p className="text-sm text-muted-foreground">
+      <div className="reading-container">
+        <h1 className="page-title mb-3">Billing</h1>
+        <p className="mb-4 text-muted-foreground">
           Sign in to manage your subscription.
         </p>
+        <UserAuthButton inline />
       </div>
     );
   }
@@ -58,8 +60,8 @@ export default async function BillingPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-2xl">
-      <h1 className="font-display text-2xl tracking-wide mb-6">Billing</h1>
+    <div className="reading-container">
+      <h1 className="page-title mb-6">Billing</h1>
 
       <Suspense fallback={<p className="text-sm text-muted-foreground">Loading billing controls...</p>}>
         <BillingContent
